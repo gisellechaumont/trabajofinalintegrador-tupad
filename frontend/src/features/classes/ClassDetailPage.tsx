@@ -8,6 +8,7 @@ import type { ApiData } from '../../shared/types/api';
 import { cancelClass } from './classes.api';
 import type { ClassCancellation, ClassView } from './classes.types';
 import { formatBuenosAires } from './classes.dates';
+import { ClassRosterAttendance } from './ClassRosterAttendance';
 import { createMemberEnrollment, getEnrollmentEligibility } from '../enrollments/enrollments.api';
 import type { EnrollmentEligibility } from '../enrollments/enrollments.types';
 
@@ -39,6 +40,7 @@ export function ClassDetailPage() {
   if (resource.loading && !resource.data) return <LoadingState label="Cargando detalle de la clase…" />;
   if (resource.error || !resource.data) return <ErrorState message={resource.error || 'No se encontró la clase.'} retry={resource.refresh} />;
   const gymClass = resource.data.data; const isAdmin = user?.role === 'ADMIN'; const canMutate = isAdmin && gymClass.status === 'SCHEDULED';
+  const canViewAttendance = isAdmin || (user?.role === 'PROFESSOR' && gymClass.professor.id === user.id);
   async function confirmCancellation() {
     if (!id || busy) return; setBusy(true); setError(''); setNotice('');
     try {
@@ -85,6 +87,7 @@ export function ClassDetailPage() {
       <div><dt>Capacidad</dt><dd>{gymClass.capacity}</dd></div><div><dt>Ocupación</dt><dd>{gymClass.occupiedSpots} inscripciones activas</dd></div>
       <div><dt>Cupos disponibles</dt><dd>{gymClass.availableSpots > 0 ? `${gymClass.availableSpots} de ${gymClass.capacity}` : 'Sin cupos'}</dd></div>
     </dl></section>
+    {canViewAttendance && <ClassRosterAttendance classId={gymClass.id} startsAt={gymClass.startsAt} cancelled={gymClass.cancelled} canEdit={isAdmin || user?.role === 'PROFESSOR'} />}
     <ConfirmDialog open={confirmOpen} busy={busy} title="Cancelar clase" confirmLabel="Confirmar cancelación" onClose={() => setConfirmOpen(false)} onConfirm={confirmCancellation}>
       <p>Se cancelará {gymClass.activity.name} del {formatBuenosAires(gymClass.startsAt)}. Las inscripciones activas se cancelarán y sus créditos se reintegrarán.</p>
     </ConfirmDialog>

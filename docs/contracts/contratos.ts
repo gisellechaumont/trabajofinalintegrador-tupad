@@ -42,7 +42,7 @@ export interface Eligibility {
   selectedPackage: MemberPackage | null; expectedRemainingCredits: number | null;
 }
 export interface RosterEntry {
-  enrollmentId: number; member: PersonRef; availableCredits: number;
+  enrollmentId: number; member: PersonRef;
   attendanceStatus: AttendanceStatus; attendanceRecordedBy: number | null;
   attendanceRecordedAt: ISOInstant | null;
 }

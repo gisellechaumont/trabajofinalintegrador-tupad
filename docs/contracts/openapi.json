@@ -2489,7 +2489,7 @@
           "ADMIN",
           "PROFESSOR"
         ],
-        "description": "PROFESSOR solo asignada. Solo reservas activas. availableCredits = suma de saldos de paquetes actualmente vigentes; no entrega email, hashes ni paquetes completos.",
+        "description": "PROFESSOR solo puede consultar clases que tiene asignadas. El roster incluye únicamente inscripciones activas y se ordena por enrollmentId ascendente.",
         "responses": {
           "200": {
             "description": "Operación completada",
@@ -2557,26 +2557,6 @@
               }
             }
           },
-          "409": {
-            "description": "Conflicto de negocio o estado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Campos inválidos",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Error interno sin detalles",
             "content": {
@@ -2598,7 +2578,8 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 2147483647
             }
           },
           {
@@ -2639,7 +2620,7 @@
           "ADMIN",
           "PROFESSOR"
         ],
-        "description": "Solo clase asignada para PROFESSOR. Clase no cancelada y ya iniciada; reservas confirmadas. Sin ids repetidos. Lote atómico; guarda autor y fecha actual. Responde únicamente filas actualizadas.",
+        "description": "ADMIN puede operar en cualquier clase; PROFESSOR solo en clases que tiene asignadas. La clase no debe estar cancelada y la asistencia puede registrarse desde el inicio inclusive; también se permiten correcciones posteriores mientras no esté cancelada. Solo se aceptan inscripciones activas de esta clase. Se valida el lote completo antes de escribir: IDs repetidos producen 422 VALIDATION_ERROR y, si alguna inscripción es inválida, no hay escrituras parciales. La operación no modifica créditos. Guarda el actor y la fecha actual, y responde únicamente las filas actualizadas. Conflictos: CLASS_CANCELLED si la clase está cancelada; INVALID_ATTENDANCE si aún no comenzó o alguna inscripción no pertenece a esta clase o no está activa; CONCURRENT_MODIFICATION si se agotan los reintentos.",
         "responses": {
           "200": {
             "description": "Operación completada",
@@ -2744,7 +2725,8 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 2147483647
             }
           }
         ],
@@ -4913,14 +4895,11 @@
         "properties": {
           "enrollmentId": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "maximum": 2147483647
           },
           "member": {
             "$ref": "#/components/schemas/PersonRef"
-          },
-          "availableCredits": {
-            "type": "integer",
-            "minimum": 0
           },
           "attendanceStatus": {
             "$ref": "#/components/schemas/AttendanceStatus"
@@ -4939,7 +4918,6 @@
         "required": [
           "enrollmentId",
           "member",
-          "availableCredits",
           "attendanceStatus",
           "attendanceRecordedBy",
           "attendanceRecordedAt"
@@ -5631,7 +5609,8 @@
               "properties": {
                 "enrollmentId": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "maximum": 2147483647
                 },
                 "status": {
                   "type": "string",

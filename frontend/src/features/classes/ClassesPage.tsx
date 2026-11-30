@@ -489,6 +489,7 @@ export function ClassesPage() {
                                                             <div className="row-actions">
                                                                 <Link
                                                                     className="text-link"
+                                                                    aria-label={`Ver ${gymClass.activity.name}`}
                                                                     to={
                                                                         `${basePath}/${gymClass.id}`
                                                                     }

@@ -25,6 +25,7 @@ import {
 } from './classes.validation.js';
 import { eligibility } from '../enrollments/enrollments.service.js';
 import { eligibilityQuerySchema } from '../enrollments/enrollments.validation.js';
+import { attendanceRouter } from '../attendance/attendance.routes.js';
 
 export const classesRouter = Router();
 
@@ -125,3 +126,5 @@ classesRouter.patch(
     });
   },
 );
+
+classesRouter.use('/:id', attendanceRouter);

@@ -12,6 +12,7 @@ import type {
   ClassView,
   ClassOption,
 } from './classes.types';
+import type { AttendanceInput, RosterEntry } from './attendance.types';
 
 const CATALOG_PAGE_SIZE = 100;
 
@@ -192,4 +193,12 @@ export function cancelClass(
       method: 'POST',
     },
   );
+}
+
+export function fetchClassRoster(api: HttpClient, id: number | string, page = 1, pageSize = 20, signal?: AbortSignal) {
+  return api.request<ApiPage<RosterEntry>>(`/classes/${id}/enrollments?page=${page}&pageSize=${pageSize}`, { signal });
+}
+
+export function updateClassAttendance(api: HttpClient, id: number | string, input: AttendanceInput) {
+  return api.request<ApiData<RosterEntry[]>>(`/classes/${id}/attendance`, { method: 'PUT', body: input });
 }

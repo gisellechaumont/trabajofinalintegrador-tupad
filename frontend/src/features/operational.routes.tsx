@@ -62,7 +62,7 @@ export const operationalNavigation: NavigationEntry[] = [
 function PendingOperations() {
   const { user } = useSession();
   return <><PageHeader eyebrow="GymFlow" title={`Hola, ${user?.name.split(' ')[0] ?? ''}`} description="Tu sesión está activa y los permisos ya están configurados." />
-    <Alert tone="info">Esta entrega integra clases y paquetes. Inscripciones, asistencias, historiales y panel permanecen pendientes. No se muestran datos ni funciones simuladas.</Alert>
+    <Alert tone="info">Esta entrega integra clases, paquetes, inscripciones y asistencia. Los historiales y el panel permanecen pendientes. No se muestran datos ni funciones simuladas.</Alert>
     {user?.role === 'ADMIN' ? <div className="quick-grid"><Link className="quick-card" to="/admin/socios"><span>01</span><h2>Socios</h2><p>Altas, datos y estado de las cuentas.</p><b>Gestionar socios →</b></Link><Link className="quick-card" to="/admin/profesores"><span>02</span><h2>Profesores</h2><p>Información y acceso del equipo.</p><b>Gestionar profesores →</b></Link><Link className="quick-card" to="/admin/actividades"><span>03</span><h2>Actividades</h2><p>Disciplinas disponibles en el gimnasio.</p><b>Gestionar actividades →</b></Link></div> : <section className="card account-intro"><h2>Tu cuenta ya está disponible</h2><p>Podés consultar y editar tu perfil, cambiar tu contraseña y cerrar sesión. Tus pantallas operativas se conectarán en este mismo espacio.</p><Link className="button secondary" to="/perfil">Ver mi perfil</Link></section>}
   </>;
 }
